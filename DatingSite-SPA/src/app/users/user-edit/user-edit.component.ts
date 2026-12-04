@@ -7,6 +7,7 @@ import { NgForm } from "@angular/forms";
 import { AuthService } from "src/app/_services/auth.service";
 
 @Component({
+  standalone: false,
   selector: "app-user-edit",
   templateUrl: "./user-edit.component.html",
   styleUrls: ["./user-edit.component.css"]

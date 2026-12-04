@@ -7,6 +7,7 @@ import { Pagination, PaginationResult } from 'src/app/models/Pagination';
 import { UserParams } from 'src/app/models/UserParams';
 
 @Component({
+  standalone: false,
   selector: 'app-user-list',
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.css']

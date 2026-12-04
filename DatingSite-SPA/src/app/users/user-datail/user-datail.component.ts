@@ -3,15 +3,12 @@ import { User } from 'src/app/models/User';
 import { UserService } from 'src/app/_services/user.service';
 import { AlertifyService } from 'src/app/_services/alertify.service';
 import { ActivatedRoute } from '@angular/router';
-import {
-  NgxGalleryOptions,
-  NgxGalleryImage,
-  NgxGalleryAnimation
-} from 'ngx-gallery';
-import { TabsetComponent } from 'ngx-bootstrap/tabs/public_api';
+import { TabsetComponent } from 'ngx-bootstrap/tabs';
 import { AuthService } from 'src/app/_services/auth.service';
+import { Photo } from 'src/app/models/Photo';
 
 @Component({
+  standalone: false,
   selector: 'app-user-datail',
   templateUrl: './user-datail.component.html',
   styleUrls: ['./user-datail.component.css']
@@ -22,8 +19,7 @@ export class UserDatailComponent implements OnInit {
 
 
   user: User;
-  galleryOptions: NgxGalleryOptions[];
-  galleryImages: NgxGalleryImage[];
+  selectedPhotoIndex = 0;
 
   constructor(
     private userService: UserService,
@@ -35,41 +31,38 @@ export class UserDatailComponent implements OnInit {
   ngOnInit() {
     this.route.data.subscribe(data => {
       this.user = data.user;
-
     });
-   this.route.queryParams.subscribe(x=>{
-     const selectTab = x.tab;
-     this.userTabs.tabs[selectTab>0? selectTab:0].active = true;
-   })
-
-    this.galleryOptions = [
-      {
-        width: '500px',
-        height: '500px',
-        imagePercent: 100,
-        preview: false,
-        thumbnailsColumns: 4,
-        imageAnimation: NgxGalleryAnimation.Slide
+    this.route.queryParams.subscribe(params => {
+      const selectedTab = Number(params.tab) || 0;
+      const tabIndex = selectedTab > 0 ? selectedTab : 0;
+      if (this.userTabs?.tabs[tabIndex]) {
+        this.userTabs.tabs[tabIndex].active = true;
       }
-    ];
-
-    this.galleryImages = this.getImages();
+    });
   }
 
+  get selectedPhoto(): Photo | undefined {
+    return this.user?.photos?.[this.selectedPhotoIndex];
+  }
 
-  getImages() {
-    const imagesUrl = [];
-
-    for (let i = 0; i < this.user.photos.length; i++) {
-      imagesUrl.push({
-        small: this.user.photos[i].url,
-        medium: this.user.photos[i].url,
-        big: this.user.photos[i].url,
-        description: this.user.photos[i].description
-      });
-
+  selectPhoto(index: number): void {
+    if (index >= 0 && index < (this.user?.photos?.length ?? 0)) {
+      this.selectedPhotoIndex = index;
     }
-    return imagesUrl;
+  }
+
+  showPreviousPhoto(): void {
+    const photoCount = this.user?.photos?.length ?? 0;
+    if (photoCount > 0) {
+      this.selectedPhotoIndex = (this.selectedPhotoIndex + photoCount - 1) % photoCount;
+    }
+  }
+
+  showNextPhoto(): void {
+    const photoCount = this.user?.photos?.length ?? 0;
+    if (photoCount > 0) {
+      this.selectedPhotoIndex = (this.selectedPhotoIndex + 1) % photoCount;
+    }
   }
 
   like(id: number) {

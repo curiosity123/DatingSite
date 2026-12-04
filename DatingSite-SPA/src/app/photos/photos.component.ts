@@ -2,7 +2,6 @@ import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angu
 import { Photo } from '../models/Photo';
 import { FileUploader } from 'ng2-file-upload';
 import { environment } from 'src/environments/environment';
-import { CoreEnvironment } from '@angular/compiler/src/compiler_facade_interface';
 import { AuthService } from '../_services/auth.service';
 import { HttpClient, HttpEventType, HttpHeaders } from '@angular/common/http';
 import { AlertifyService } from '../_services/alertify.service';
@@ -11,6 +10,7 @@ import { UserService } from '../_services/user.service';
 
 
 @Component({
+  standalone: false,
   selector: 'app-photos',
   templateUrl: './photos.component.html',
   styleUrls: ['./photos.component.css']

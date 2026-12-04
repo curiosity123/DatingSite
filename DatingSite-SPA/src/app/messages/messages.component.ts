@@ -7,6 +7,7 @@ import { Message } from '../models/Message';
 import { AuthService } from '../_services/auth.service';
 
 @Component({
+  standalone: false,
   selector: 'app-messages',
   templateUrl: './messages.component.html',
   styleUrls: ['./messages.component.css']

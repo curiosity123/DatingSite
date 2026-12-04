@@ -3,10 +3,10 @@ import { UserService } from 'src/app/_services/user.service';
 import { AuthService } from 'src/app/_services/auth.service';
 import { AlertifyService } from 'src/app/_services/alertify.service';
 import { Message } from 'src/app/models/Message';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { tap } from 'rxjs/operators';
 
 @Component({
+  standalone: false,
   selector: 'app-user-messages',
   templateUrl: './user-messages.component.html',
   styleUrls: ['./user-messages.component.css']

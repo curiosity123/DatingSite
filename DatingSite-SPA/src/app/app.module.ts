@@ -1,21 +1,15 @@
-import {
-  BrowserModule,
-  HammerGestureConfig,
-  HAMMER_GESTURE_CONFIG
-} from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { JwtModule } from '@auth0/angular-jwt';
 import { RouterModule } from '@angular/router';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
-import { NgxGalleryModule, CustomHammerConfig } from 'ngx-gallery';
 import { FileUploadModule } from 'ng2-file-upload';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
-import { TimeAgoPipe } from 'time-ago-pipe';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
+import { TimeAgoPipe } from './time-ago.pipe';
 
 import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
@@ -46,17 +40,12 @@ import { MessagesResolver } from './_resolvers/messages.resolver';
 import { UserMessagesComponent } from './users/user-messages/user-messages.component';
 
 
-export class CustomHammerConfig2 extends HammerGestureConfig {
-  overrides = {
-    pinch: { enable: false },
-    rotate: { enable: false }
-  };
-}
 export function tokenGetter() {
   return localStorage.getItem('token');
 }
 
 @NgModule({
+  // Keep the existing NgModule-based app compatible with Angular's standalone default.
   declarations: [
     AppComponent,
     NavComponent,
@@ -83,20 +72,17 @@ export function tokenGetter() {
     JwtModule.forRoot({
       config: {
         tokenGetter,
-        whitelistedDomains: ['localhost:5000'],
-        blacklistedRoutes: ['localhost:5000']
+        allowedDomains: ['localhost:5000'],
+        disallowedRoutes: ['localhost:5000']
       }
     }),
     RouterModule.forRoot(appRoutes),
-    BrowserAnimationsModule,
-    BsDropdownModule.forRoot(),
-    TabsModule.forRoot(),
-    NgxGalleryModule,
-    BrowserAnimationsModule,
-    BsDatepickerModule.forRoot(),
-    PaginationModule.forRoot(),
-    ButtonsModule.forRoot(),
-    CollapseModule.forRoot(),
+    BsDropdownModule,
+    TabsModule,
+    BsDatepickerModule,
+    PaginationModule,
+    ButtonsModule,
+    CollapseModule,
   ],
   providers: [
     AuthService,
@@ -109,7 +95,6 @@ export function tokenGetter() {
     UserLikesResolver,
     UserEditResolver,
     PreventUnsavedChanges,
-    { provide: HAMMER_GESTURE_CONFIG, useClass: CustomHammerConfig2 },
     MessagesResolver
   ],
   bootstrap: [AppComponent]

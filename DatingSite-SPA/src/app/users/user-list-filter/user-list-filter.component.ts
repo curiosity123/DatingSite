@@ -1,9 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { UserParams } from 'src/app/models/UserParams';
-import { filter } from 'rxjs/operators';
 import { FormGroup, FormBuilder } from '@angular/forms';
 
 @Component({
+  standalone: false,
   selector: 'app-user-list-filter',
   templateUrl: './user-list-filter.component.html',
   styleUrls: ['./user-list-filter.component.css']

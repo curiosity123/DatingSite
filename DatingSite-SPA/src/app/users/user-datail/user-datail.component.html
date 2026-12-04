@@ -146,7 +146,46 @@
 
           <tab heading="Photos">
             <div class="tab-content">
-              <ngx-gallery [options]="galleryOptions" [images]="galleryImages"></ngx-gallery>
+              <ng-container *ngIf="user?.photos?.length; else noPhotos">
+                <div class="photo-gallery">
+                  <button
+                    *ngIf="user.photos.length > 1"
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    aria-label="Previous photo"
+                    (click)="showPreviousPhoto()"
+                  >
+                    ‹
+                  </button>
+                  <img
+                    class="photo-gallery-image"
+                    [src]="selectedPhoto?.url"
+                    [alt]="selectedPhoto?.description || user.userName"
+                  />
+                  <button
+                    *ngIf="user.photos.length > 1"
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    aria-label="Next photo"
+                    (click)="showNextPhoto()"
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="photo-gallery-thumbnails" *ngIf="user.photos.length > 1">
+                  <button
+                    *ngFor="let photo of user.photos; let index = index"
+                    type="button"
+                    class="photo-gallery-thumbnail"
+                    [class.active]="index === selectedPhotoIndex"
+                    [attr.aria-label]="'Show photo ' + (index + 1)"
+                    (click)="selectPhoto(index)"
+                  >
+                    <img [src]="photo.url" [alt]="photo.description || 'Photo ' + (index + 1)" />
+                  </button>
+                </div>
+              </ng-container>
+              <ng-template #noPhotos><p>No photos yet.</p></ng-template>
             </div>
           </tab>
           <tab heading="Messages">

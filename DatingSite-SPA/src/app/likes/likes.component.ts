@@ -7,6 +7,7 @@ import { User } from '../models/User';
 import { Pagination, PaginationResult } from '../models/Pagination';
 
 @Component({
+  standalone: false,
   selector: 'app-likes',
   templateUrl: './likes.component.html',
   styleUrls: ['./likes.component.css']
