@@ -1,4 +1,4 @@
-<div class="card mb-4">
+<div class="card mb-4" [ngClass]="{'female': user.gender === 'kobieta' || user.gender === 'female', 'male': user.gender === 'mężczyzna' || user.gender === 'male'}">
   <div class="card-body p-2">
     <h6 class="card-title text-center mb-1"><i class="fa fa-user"></i>{{ user.userName }}, {{ user.age }}</h6>
   </div>
