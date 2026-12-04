@@ -58,6 +58,11 @@ export class UserEditComponent implements OnInit {
     this.userService.DeletePhoto(this.user.id, photoId).subscribe(response => {
       this.user.photos.splice(
         this.user.photos.findIndex(x => x.id === photoId), 1);
+      if (this.user.photos.length === 0) {
+        this.user.photoUrl = null;
+        this.authService.changeUserMainPhoto(null);
+        localStorage.setItem('user', JSON.stringify(this.user));
+      }
         this.alertify.success("photo removed");
     }, error=> this.alertify.error("something went wrong :("));
   }

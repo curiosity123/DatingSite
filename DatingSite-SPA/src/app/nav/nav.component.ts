@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../_services/auth.service';
 import { AlertifyService } from '../_services/alertify.service';
 import { Router } from '@angular/router';
-import { User } from '../models/User';
 declare let alertify: any;
 
 
@@ -41,10 +40,16 @@ loggedIn() {
   return this.authService.loggedIn();
 }
 
+onPhotoError() {
+  this.authService.changeUserMainPhoto(null);
+}
+
 
 logout() {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
+  this.authService.decodedToken = null;
+  this.authService.changeUserMainPhoto(null);
   this.alertify.message('you are logged out');
   this.router.navigate(['/home']);
 }

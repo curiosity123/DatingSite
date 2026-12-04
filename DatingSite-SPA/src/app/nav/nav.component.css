@@ -2,7 +2,15 @@
     cursor:pointer
 }
 
-.img
-{
+.user-avatar {
+    width: 30px;
     height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.user-avatar-fallback {
+    font-size: 30px;
+    vertical-align: middle;
 }
