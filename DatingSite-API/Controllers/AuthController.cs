@@ -3,9 +3,9 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using AutoMapper;
 using DatingSite_API.Data;
 using DatingSite_API.Dtos;
+using DatingSite_API.Helpers;
 using DatingSite_API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -19,11 +19,9 @@ namespace DatingSite_API.Controllers
     {
         private readonly IAuthRepository _repository;
         private readonly IConfiguration _config;
-        private readonly IMapper _mapper;
 
-        public AuthController(IAuthRepository repository, IConfiguration config, IMapper mapper)
+        public AuthController(IAuthRepository repository, IConfiguration config)
         {
-            _mapper = mapper;
             _config = config;
             _repository = repository;
         }
@@ -37,9 +35,9 @@ namespace DatingSite_API.Controllers
             if (await _repository.UserExists(userForRegisterDto.UserName))
                 return BadRequest("Użytkownik o takiej nazwie już istnieje");
 
-            var userToCreate = _mapper.Map<User>(userForRegisterDto);
+            var userToCreate = userForRegisterDto.ToUser();
             var createdUser = await _repository.Register(userToCreate, userForRegisterDto.Password);
-            var userToReturn = _mapper.Map<UserForDetailsDto>(createdUser);
+            var userToReturn = createdUser.ToDetailsDto();
 
 
             return CreatedAtRoute("GetUser",  new {controller = "Users", id =createdUser.Id},userToReturn);
@@ -74,7 +72,7 @@ namespace DatingSite_API.Controllers
             var tokenHandler = new JwtSecurityTokenHandler();
             var token = tokenHandler.CreateToken(tokenDescriptor);
 
-            UserForDetailsDto user = _mapper.Map<UserForDetailsDto>(userFromRepo);
+            UserForDetailsDto user = userFromRepo.ToDetailsDto();
 
             return Ok(new { token = tokenHandler.WriteToken(token), user });
 

@@ -1,9 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using AutoMapper;
 using DatingSite_API.Data;
 using DatingSite_API.Dtos;
 using DatingSite_API.Helpers;
@@ -22,11 +20,9 @@ namespace DatingSite_API.Controllers
     {
 
         private readonly IUserRepository _repo;
-        private readonly IMapper _mapper;
 
-        public MessagesController(IUserRepository repo, IMapper mapper)
+        public MessagesController(IUserRepository repo)
         {
-            _mapper = mapper;
             _repo = repo;
 
         }
@@ -96,14 +92,14 @@ namespace DatingSite_API.Controllers
             if (recipient == null)
                 return BadRequest("Cannot find user");
 
-            var message = _mapper.Map<Message>(messageForCreationDto);
+            var message = messageForCreationDto.ToMessage();
             _repo.Add(message);
 
 
 
             if (await _repo.SaveAll())
             {
-                var messageForReturn = _mapper.Map<MessageToReturnDto>(message);
+                var messageForReturn = message.ToMessageToReturnDto();
                 return CreatedAtRoute("GetMessage", new { id = message.Id }, messageForReturn);
             }
 
@@ -119,7 +115,7 @@ namespace DatingSite_API.Controllers
 
             messageParams.UserId = userId;
             var messagesFromRepo = await _repo.GetMessageForUser(messageParams);
-            var messageToReturn = _mapper.Map<IEnumerable<MessageToReturnDto>>(messagesFromRepo);
+            var messageToReturn = messagesFromRepo.ToMessageToReturnDtos();
 
             Response.AddPagination(messagesFromRepo.CurrentPage, messagesFromRepo.PageSize, messagesFromRepo.TotalCount, messagesFromRepo.TotalPages);
 
@@ -140,7 +136,7 @@ namespace DatingSite_API.Controllers
                 return Unauthorized();
 
             var messagesFromRepo = await _repo.GetConversation(userId, recipientId);
-            var messageToReturn = _mapper.Map<IEnumerable<MessageToReturnDto>>(messagesFromRepo);
+            var messageToReturn = messagesFromRepo.ToMessageToReturnDtos();
 
             return Ok(messageToReturn);
 

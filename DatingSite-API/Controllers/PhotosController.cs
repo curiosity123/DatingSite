@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using AutoMapper;
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
 using DatingSite_API.Data;
@@ -21,14 +20,12 @@ namespace DatingSite_API.Controllers
     public class PhotosController : ControllerBase
     {
         private readonly IUserRepository _repo;
-        private readonly IMapper _mapper;
         private readonly IOptions<CloudinarySettings> _cloudinarySettings;
         private Cloudinary _cloudinary;
 
-        public PhotosController(IUserRepository repo, IMapper mapper, IOptions<CloudinarySettings> cloudinarySettings)
+        public PhotosController(IUserRepository repo, IOptions<CloudinarySettings> cloudinarySettings)
         {
             _cloudinarySettings = cloudinarySettings;
-            _mapper = mapper;
             _repo = repo;
 
 
@@ -69,10 +66,10 @@ namespace DatingSite_API.Controllers
                     uploadResult = _cloudinary.Upload(param);
                 }
             }
-            photo.Url = uploadResult.Uri.ToString();
+            photo.Url = uploadResult.Url.ToString();
             photo.CloudinaryId = uploadResult.PublicId;
 
-            var mappedPhoto = _mapper.Map<Photo>(photo);
+            var mappedPhoto = photo.ToPhoto();
 
 
             if (userFromRepo.Photos.Any(p => p.IsMain))
@@ -84,7 +81,7 @@ namespace DatingSite_API.Controllers
 
             if (await _repo.SaveAll())
             {
-                var returnPhoto = _mapper.Map<PhotoForReturnDto>(mappedPhoto);
+                var returnPhoto = mappedPhoto.ToPhotoForReturnDto();
                 return CreatedAtRoute("GetPhoto", new { id = returnPhoto.Id }, returnPhoto);
             }
 
@@ -96,7 +93,7 @@ namespace DatingSite_API.Controllers
         public async Task<IActionResult> GetPhoto(int id)
         {
             var photoFromRepo = await _repo.GetPhoto(id);
-            var photoForReturn = _mapper.Map<PhotoForReturnDto>(photoFromRepo);
+            var photoForReturn = photoFromRepo.ToPhotoForReturnDto();
             return Ok(photoForReturn);
         }
 

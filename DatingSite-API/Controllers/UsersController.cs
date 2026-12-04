@@ -1,8 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using AutoMapper;
 using DatingSite_API.Data;
 using DatingSite_API.Dtos;
 using DatingSite_API.Helpers;
@@ -21,10 +19,8 @@ namespace DatingSite_API.Controllers
     public class UsersController : ControllerBase
     {
         public IUserRepository _repo { get; }
-        public IMapper _mapper { get; }
-        public UsersController(IUserRepository repo, IMapper mapper)
+        public UsersController(IUserRepository repo)
         {
-            _mapper = mapper;
             _repo = repo;
 
         }
@@ -40,7 +36,7 @@ namespace DatingSite_API.Controllers
 
 
             var users = await _repo.GetUsers(userParams);
-            var usersToReturn = _mapper.Map<IEnumerable<UserForListDto>>(users);
+            var usersToReturn = users.Select(user => user.ToListDto());
 
             Response.AddPagination(users.CurrentPage, users.PageSize, users.TotalCount, users.TotalPages);
 
@@ -51,7 +47,7 @@ namespace DatingSite_API.Controllers
         public async Task<IActionResult> GetUser(int id)
         {
             var user = await _repo.GetUser(id);
-            var userToReturn = _mapper.Map<UserForDetailsDto>(user);
+            var userToReturn = user.ToDetailsDto();
             return Ok(userToReturn);
         }
 
@@ -62,7 +58,7 @@ namespace DatingSite_API.Controllers
                 return Unauthorized();
 
             var userFromRepo = await _repo.GetUser(id);
-            _mapper.Map(userForUpdateDto, userFromRepo);
+            userForUpdateDto.ApplyTo(userFromRepo);
             if (await _repo.SaveAll())
                 return NoContent();
 

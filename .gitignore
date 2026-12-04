@@ -1,0 +1,35 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Angular and Node.js
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated SPA files served by the API
+/DatingSite-API/wwwroot/
+
+# Local SQLite databases
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# Local settings and secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Test output and logs
+**/TestResults/
+*.log

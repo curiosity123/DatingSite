@@ -12,10 +12,8 @@ namespace DatingSite_API.Data
     {
 
 
-        private readonly DataContext _context;
         public UserRepository(DataContext context) : base(context)
         {
-            _context = context;
         }
 
         public async Task<IEnumerable<Message>> GetConversation(int userId, int recipientId)
