@@ -1,19 +1,27 @@
-<div class="text-center mt-3">
-  <h2>{{likeParams==='UserLikes' ? 'Who likes me':'Who I like' }}: {{pagin.TotalItems}}</h2>
+<div class="container mt-4">
+  <h2 class="section-page-title">
+    {{ likeParams === 'UserLikes' ? 'People who like you' : 'People you like' }}
+    <span class="section-count">{{ pagin.TotalItems }}</span>
+  </h2>
 
-  <div class="container mt-3">
-    <div class="row m-3">
-      <button class="btn btn-primary mr-2" [(ngModel)]="likeParams" btnRadio="UserLikes" (click)="loadUsers()">They like
-        me</button>
-      <button class="btn btn-primary" [(ngModel)]="likeParams" btnRadio="UserIsLiked" (click)="loadUsers()">I like
-        them</button>
-    </div>
+  <div class="section-tabs" role="tablist" aria-label="Likes">
+    <button type="button" class="section-tab" role="tab" aria-controls="liked-users-list"
+      [attr.aria-selected]="likeParams === 'UserLikes'" [class.active]="likeParams === 'UserLikes'"
+      [(ngModel)]="likeParams" btnRadio="UserLikes" (click)="loadUsers()">
+      <i class="fa fa-heart" aria-hidden="true"></i>People who like you
+    </button>
+    <button type="button" class="section-tab" role="tab" aria-controls="liked-users-list"
+      [attr.aria-selected]="likeParams === 'UserIsLiked'" [class.active]="likeParams === 'UserIsLiked'"
+      [(ngModel)]="likeParams" btnRadio="UserIsLiked" (click)="loadUsers()">
+      <i class="fa fa-heart-o" aria-hidden="true"></i>People you like
+    </button>
+  </div>
 
-    <div class="row m-3">
+  <div class="row m-3" id="liked-users-list" role="tabpanel">
       <div *ngFor="let user of users" class="col-lg-2 col-md-4 col-sm-6">
         <app-user-card [user]="user"></app-user-card>
       </div>
-    </div>
+  </div>
 
     <ng-template #firstPageTemplate><i class="fa fa-angle-double-left" aria-hidden="true"></i><span class="sr-only">First page</span></ng-template>
     <ng-template #previousPageTemplate><i class="fa fa-angle-left" aria-hidden="true"></i><span class="sr-only">Previous page</span></ng-template>
@@ -28,7 +36,5 @@
       </pagination>
     </div>
 
-
-  </div>
 
 </div>

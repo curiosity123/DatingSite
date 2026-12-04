@@ -1,174 +1,165 @@
-<div class="container mt-3">
-  <div class="row">
-      <div class="col-sm-4">
-    <h1>Edit profile</h1>
-  </div>
-    <div class="col-sm-8">
-      <div *ngIf="editForm.dirty" class="alert alert-info">
-        <strong>You have unsaved changes. Save them before leaving this page.</strong>
-      </div>
+<div class="container profile-edit-page">
+  <header class="profile-edit-header">
+    <div>
+      <p class="profile-edit-eyebrow"><i class="fa fa-user-circle mr-2" aria-hidden="true"></i>ACCOUNT SETTINGS</p>
+      <h1>Edit profile</h1>
+      <p>Keep your profile up to date so others can get to know you.</p>
     </div>
-  </div>
+    <div *ngIf="editForm.dirty" class="unsaved-changes" role="status">
+      <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+      <span>You have unsaved changes.</span>
+    </div>
+  </header>
 
-
-
-  <div class="row">
-
-    <div class="col-sm-4">
-
-      <div class="card">
-        <img class="card-img-top img-thumbnail" src="{{( user.photoUrl || '../../../../assets/user.png')}}" alt="{{ user.userName }}" />
-        <div class="card-body">
-          <div>
-            <strong>Zodiac sign</strong>
-            <p>{{ user.zodiacSign }}</p>
+  <div class="row profile-edit-layout">
+    <div class="col-lg-4 col-md-5">
+      <aside class="profile-summary-card">
+        <div class="profile-summary-cover"></div>
+        <img class="profile-summary-photo" src="{{ user.photoUrl || '../../../../assets/user.png' }}" alt="{{ user.userName }}" />
+        <div class="profile-summary-content">
+          <h2>{{ user.userName }}</h2>
+          <p class="profile-summary-location">
+            <i class="fa fa-map-marker mr-1" aria-hidden="true"></i>{{ user.age }} · {{ user.city }}, {{ user.country }}
+          </p>
+          <div class="profile-summary-details">
+            <div class="profile-summary-detail">
+              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <span>Last active</span>
+              <strong>{{ user.lastActive.toString() | timeAgo }}</strong>
+            </div>
+            <div class="profile-summary-detail">
+              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <span>Member since</span>
+              <strong>{{ user.created | date }}</strong>
+            </div>
           </div>
-          <div>
-            <strong>Age</strong>
-            <p>{{ user.age }}</p>
-          </div>
-          <div>
-            <strong>From</strong>
-            <p>{{ user.city }}, {{ user.country }}</p>
-          </div>
-
-          <div>
-            <strong>Last active</strong>
-            <p>{{ user.lastActive.toString() | timeAgo }}</p>
-          </div>
-
-          <div>
-            <strong>Member since</strong>
-            <p>{{ user.created | date }}</p>
-          </div>
+          <button [disabled]="!editForm.dirty" form="editForm" class="btn btn-primary btn-block profile-save-button">
+            <i class="fa fa-floppy-o mr-2" aria-hidden="true"></i>Save changes
+          </button>
         </div>
-
-        <div class="card-footer">
-
-          <button [disabled]="!editForm.dirty" form="editForm" class="btn btn-warning btn-block">Save</button>
-
-        </div>
-      </div>
+      </aside>
     </div>
 
-    <div class="col-sm-8">
-
+    <div class="col-lg-8 col-md-7">
       <form #editForm="ngForm" id="editForm" (ngSubmit)="updateUser()">
-        <div class="tab-panel">
+        <section class="profile-edit-panel">
+          <div class="profile-edit-panel-header">
+            <div>
+              <span class="profile-panel-eyebrow">PROFILE DETAILS</span>
+              <h2>Personal information</h2>
+              <p>Manage the details that appear on your profile.</p>
+            </div>
+            <span *ngIf="editForm.dirty" class="form-status"><i class="fa fa-pencil" aria-hidden="true"></i> Unsaved</span>
+          </div>
+          <div class="tab-panel">
           <tabset class="user-tabset">
             <tab heading="General">
-              <table class="user-table">
-                <tr>
-                  <td class="user-table-td">
-                    <h5>Height:</h5>
-                    <textarea class="form-control" name="growth" rows="1" [(ngModel)]="user.growth"></textarea>
-                  </td>
-                  <td class="user-table-td">
-                    <h5>Marital status:</h5>
-                    <textarea class="form-control" name="martialStatus" rows="1"
-                      [(ngModel)]="user.martialStatus"></textarea>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <h5>Eye color:</h5>
-                    <textarea class="form-control" name="eyeColor" rows="1" [(ngModel)]="user.eyeColor"></textarea>
-                  </td>
-
-                  <td>
-                    <h5>Education:</h5>
-                    <textarea class="form-control" name="education" rows="1" [(ngModel)]="user.education"></textarea>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <h5>Hair color:</h5>
-                    <textarea class="form-control" name="hairColor" rows="1" [(ngModel)]="user.hairColor"></textarea>
-                  </td>
-
-                  <td>
-                    <h5>Profession:</h5>
-                    <textarea class="form-control" name="profession" rows="1" [(ngModel)]="user.profession"></textarea>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <h5>Children:</h5>
-                    <textarea class="form-control" name="children" rows="1" [(ngModel)]="user.children"></textarea>
-                  </td>
-
-                  <td>
-                    <h5>Languages:</h5>
-                    <textarea class="form-control" name="languages" rows="1" [(ngModel)]="user.languages"></textarea>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <h5>Country:</h5>
-                    <textarea class="form-control" name="country" rows="1" [(ngModel)]="user.country"></textarea>
-                  </td>
-
-                  <td>
-                    <h5>City:</h5>
-                    <textarea class="form-control" name="city" rows="1" [(ngModel)]="user.city"></textarea>
-                  </td>
-                </tr>
-              </table>
+              <div class="profile-fields-grid">
+                <div class="profile-form-field">
+                  <label for="profile-height">Height</label>
+                  <input id="profile-height" class="form-control" name="growth" [(ngModel)]="user.growth" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-marital-status">Marital status</label>
+                  <input id="profile-marital-status" class="form-control" name="martialStatus" [(ngModel)]="user.martialStatus" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-eye-color">Eye color</label>
+                  <input id="profile-eye-color" class="form-control" name="eyeColor" [(ngModel)]="user.eyeColor" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-education">Education</label>
+                  <input id="profile-education" class="form-control" name="education" [(ngModel)]="user.education" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-hair-color">Hair color</label>
+                  <input id="profile-hair-color" class="form-control" name="hairColor" [(ngModel)]="user.hairColor" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-profession">Profession</label>
+                  <input id="profile-profession" class="form-control" name="profession" [(ngModel)]="user.profession" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-children">Children</label>
+                  <input id="profile-children" class="form-control" name="children" [(ngModel)]="user.children" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-languages">Languages</label>
+                  <input id="profile-languages" class="form-control" name="languages" [(ngModel)]="user.languages" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-country">Country</label>
+                  <input id="profile-country" class="form-control" name="country" [(ngModel)]="user.country" />
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-city">City</label>
+                  <input id="profile-city" class="form-control" name="city" [(ngModel)]="user.city" />
+                </div>
+              </div>
             </tab>
             <tab heading="About me">
-              <div class="tab-content">
-                <h5>Motto:</h5>
-                <p>{{ user.motto }}</p>
-                <textarea class="form-control" name="motto" rows="3" [(ngModel)]="user.motto"></textarea>
-
-                <h5>Description:</h5>
-
-                <textarea class="form-control" name="description" rows="3" [(ngModel)]="user.description"></textarea>
-
-                <h5>Personality:</h5>
-                <textarea class="form-control" name="personality" rows="3" [(ngModel)]="user.personality"></textarea>
-
-                <h5>Looking for:</h5>
-                <textarea class="form-control" name="lookingFor" rows="3" [(ngModel)]="user.lookingFor"></textarea>
+              <div class="profile-text-fields">
+                <div class="profile-form-field">
+                  <label for="profile-motto">Motto</label>
+                  <textarea id="profile-motto" class="form-control" name="motto" rows="2" [(ngModel)]="user.motto"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-description">Description</label>
+                  <textarea id="profile-description" class="form-control" name="description" rows="4" [(ngModel)]="user.description"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-personality">Personality</label>
+                  <textarea id="profile-personality" class="form-control" name="personality" rows="3" [(ngModel)]="user.personality"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-looking-for">Looking for</label>
+                  <textarea id="profile-looking-for" class="form-control" name="lookingFor" rows="3" [(ngModel)]="user.lookingFor"></textarea>
+                </div>
               </div>
             </tab>
             <tab heading="Hobby">
-              <div class="tab-content">
-                <h5>Free time:</h5>
-                <textarea class="form-control" name="freeTime" rows="3" [(ngModel)]="user.freeTime"></textarea>
-
-                <h5>Sport:</h5>
-                <textarea class="form-control" name="sport" rows="3" [(ngModel)]="user.sport"></textarea>
-
-                <h5>Films:</h5>
-                <textarea class="form-control" name="movies" rows="3" [(ngModel)]="user.movies"></textarea>
-
-                <h5>Music:</h5>
-                <textarea class="form-control" name="music" rows="3" [(ngModel)]="user.music"></textarea>
+              <div class="profile-text-fields">
+                <div class="profile-form-field">
+                  <label for="profile-free-time">Free time</label>
+                  <textarea id="profile-free-time" class="form-control" name="freeTime" rows="3" [(ngModel)]="user.freeTime"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-sport">Sport</label>
+                  <textarea id="profile-sport" class="form-control" name="sport" rows="3" [(ngModel)]="user.sport"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-movies">Films</label>
+                  <textarea id="profile-movies" class="form-control" name="movies" rows="3" [(ngModel)]="user.movies"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-music">Music</label>
+                  <textarea id="profile-music" class="form-control" name="music" rows="3" [(ngModel)]="user.music"></textarea>
+                </div>
               </div>
             </tab>
 
             <tab heading="Preferences">
-              <div class="tab-content">
-                <h5>I like:</h5>
-                <textarea class="form-control" name="iLike" rows="3" [(ngModel)]="user.iLike"></textarea>
-
-                <h5>I do not like:</h5>
-                <textarea class="form-control" name="iDoNotLike" rows="3" [(ngModel)]="user.iDoNotLike"></textarea>
-
-                <h5>Makes me laugh:</h5>
-                <textarea class="form-control" name="makesMeLaugh" rows="3" [(ngModel)]="user.makesMeLaugh"></textarea>
-
-                <h5>I feel best in:</h5>
-                <textarea class="form-control" name="itFeelsBestIn" rows="3"
-                  [(ngModel)]="user.itFeelsBestIn"></textarea>
-
-                <h5>My friends would describe me as:</h5>
-                <textarea class="form-control" name="friendsWouldDescribeMe" rows="3"
-                  [(ngModel)]="user.friendsWouldDescribeMe"></textarea>
+              <div class="profile-text-fields">
+                <div class="profile-form-field">
+                  <label for="profile-like">I like</label>
+                  <textarea id="profile-like" class="form-control" name="iLike" rows="3" [(ngModel)]="user.iLike"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-do-not-like">I do not like</label>
+                  <textarea id="profile-do-not-like" class="form-control" name="iDoNotLike" rows="3" [(ngModel)]="user.iDoNotLike"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-laugh">Makes me laugh</label>
+                  <textarea id="profile-laugh" class="form-control" name="makesMeLaugh" rows="3" [(ngModel)]="user.makesMeLaugh"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-feels-best">I feel best in</label>
+                  <textarea id="profile-feels-best" class="form-control" name="itFeelsBestIn" rows="3" [(ngModel)]="user.itFeelsBestIn"></textarea>
+                </div>
+                <div class="profile-form-field">
+                  <label for="profile-friends-describe">My friends would describe me as</label>
+                  <textarea id="profile-friends-describe" class="form-control" name="friendsWouldDescribeMe" rows="3" [(ngModel)]="user.friendsWouldDescribeMe"></textarea>
+                </div>
               </div>
             </tab>
 
@@ -183,7 +174,8 @@
               </div>
             </tab>
           </tabset>
-        </div>
+          </div>
+        </section>
       </form>
     </div>
   </div>

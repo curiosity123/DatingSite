@@ -17,17 +17,38 @@
 
 
 
-    <div *ngIf="loggedIn()" class="dropdown" dropdown >
-    
-      <a class="dropdown-toggle text-light" dropdownToggle >
+    <div *ngIf="loggedIn()" class="dropdown profile-menu-container" dropdown>
+      <a class="dropdown-toggle profile-toggle" dropdownToggle aria-label="Open account menu" aria-haspopup="true">
         <img *ngIf="userPhoto; else defaultAvatar" class="user-avatar" [src]="userPhoto" alt="Profile photo" (error)="onPhotoError()">
-        <ng-template #defaultAvatar><i class="fa fa-user-circle user-avatar-fallback" aria-hidden="true"></i></ng-template>
-        Welcome, {{ authService.decodedToken?.unique_name | titlecase }}
+        <ng-template #defaultAvatar>
+          <span class="user-avatar-fallback"><i class="fa fa-user" aria-hidden="true"></i></span>
+        </ng-template>
+        <span class="profile-toggle-copy">
+          <span class="profile-toggle-name">{{ authService.decodedToken?.unique_name | titlecase }}</span>
+          <span class="profile-toggle-label">My account</span>
+        </span>
+        <i class="fa fa-chevron-down profile-toggle-chevron" aria-hidden="true"></i>
       </a>
-      <div class="dropdown-menu mt-4" *bsDropdownMenu >
-        <a class="dropdown-item" [routerLink]="['/user/edit']"><i class="fa fa-user mr-1" aria-hidden="true"></i>Edit profile</a>
-        <div class="dropdown divider "></div>
-        <a class="dropdown-item" (click)="logout()"><i class="fa fa-sign-out mr-1" aria-hidden="true"></i>Sign out</a>
+      <div class="dropdown-menu dropdown-menu-right profile-menu" *bsDropdownMenu role="menu">
+        <div class="profile-menu-header">
+          <img *ngIf="userPhoto; else menuDefaultAvatar" class="profile-menu-avatar" [src]="userPhoto" alt="" />
+          <ng-template #menuDefaultAvatar>
+            <span class="profile-menu-avatar profile-menu-avatar-fallback"><i class="fa fa-user" aria-hidden="true"></i></span>
+          </ng-template>
+          <span class="profile-menu-user">
+            <strong>{{ authService.decodedToken?.unique_name | titlecase }}</strong>
+            <small>Signed in</small>
+          </span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item profile-menu-link" [routerLink]="['/user/edit']" role="menuitem">
+          <i class="fa fa-user-circle" aria-hidden="true"></i><span>Edit profile</span>
+          <i class="fa fa-angle-right profile-menu-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="dropdown-item profile-menu-link profile-menu-logout" (click)="logout()" role="menuitem">
+          <i class="fa fa-sign-out" aria-hidden="true"></i><span>Sign out</span>
+          <i class="fa fa-angle-right profile-menu-arrow" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
 

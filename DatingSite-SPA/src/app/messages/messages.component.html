@@ -1,26 +1,31 @@
-<div class="container mt-5">
+<div class="container mt-4">
+  <h2 class="section-page-title">Messages</h2>
 
-  <div class="row">
-    <div class="btn-group">
-      <button class="btn btn-primary " [(ngModel)]="messageContainer" btnRadio="Unread" (click)="loadMessages()">
-        <i class="fa fa-envelope mr-1" aria-hidden="true"></i>Unread
-      </button>
+  <div class="section-tabs" role="tablist" aria-label="Message folders">
+    <button type="button" class="section-tab" role="tab" aria-controls="message-list"
+      [attr.aria-selected]="messageContainer === 'Unread'" [class.active]="messageContainer === 'Unread'"
+      [(ngModel)]="messageContainer" btnRadio="Unread" (click)="loadMessages()">
+      <i class="fa fa-envelope" aria-hidden="true"></i>Unread
+    </button>
 
-      <button class="btn btn-primary" [(ngModel)]="messageContainer" btnRadio="Inbox" (click)="loadMessages()">
-        <i class="fa fa-envelope mr-1" aria-hidden="true"></i>Inbox
-      </button>
+    <button type="button" class="section-tab" role="tab" aria-controls="message-list"
+      [attr.aria-selected]="messageContainer === 'Inbox'" [class.active]="messageContainer === 'Inbox'"
+      [(ngModel)]="messageContainer" btnRadio="Inbox" (click)="loadMessages()">
+      <i class="fa fa-inbox" aria-hidden="true"></i>Inbox
+    </button>
 
-      <button class="btn btn-primary" [(ngModel)]="messageContainer" btnRadio="Outbox" (click)="loadMessages()">
-        <i class="fa fa-envelope mr-1" aria-hidden="true"></i>Sent
-      </button>
-    </div>
+    <button type="button" class="section-tab" role="tab" aria-controls="message-list"
+      [attr.aria-selected]="messageContainer === 'Outbox'" [class.active]="messageContainer === 'Outbox'"
+      [(ngModel)]="messageContainer" btnRadio="Outbox" (click)="loadMessages()">
+      <i class="fa fa-paper-plane" aria-hidden="true"></i>Sent
+    </button>
   </div>
 
-  <div class="row" *ngIf="messages.length == 0">
+  <div class="row" id="message-list" role="tabpanel" *ngIf="messages.length == 0">
     <h3>No messages yet.</h3>
   </div>
 
-  <div class="row" *ngIf="messages.length > 0">
+  <div class="row" id="message-list" role="tabpanel" *ngIf="messages.length > 0">
     <table class="table table-hover">
       <tr>
         <th style="width: 40%;">Message</th>
