@@ -13,6 +13,7 @@ export class AuthService {
   baseUrl = environment.apiUrl + 'auth/';
   helper = new JwtHelperService();
   decodedToken: any;
+  userGender: string | null = null;
   userPhotoUrl = new BehaviorSubject<string | null>(null);
   userPhoto = this.userPhotoUrl.asObservable();
 
@@ -30,6 +31,7 @@ export class AuthService {
           localStorage.setItem('token', user.token);
           localStorage.setItem('user', JSON.stringify(user.user));
           this.decodedToken = this.helper.decodeToken(user.token);
+          this.userGender = user.user?.gender || null;
           this.changeUserMainPhoto(user.user?.photoUrl);
         }
       })

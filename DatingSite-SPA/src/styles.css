@@ -6,6 +6,68 @@
 @import "../node_modules/alertifyjs/build/css/themes/bootstrap.min.css";
 @import "../node_modules/ngx-bootstrap/datepicker/bs-datepicker.css";
 
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+.app-shell.female-theme {
+  --theme-accent: #bb527d;
+  --theme-accent-hover: #a9426c;
+  --theme-soft: #ffe1ec;
+  --theme-border: #efb4cb;
+  --theme-text: #702d4b;
+}
+
+.app-shell.male-theme {
+  --theme-accent: #397eb5;
+  --theme-accent-hover: #2d6798;
+  --theme-soft: #dceeff;
+  --theme-border: #aad0ef;
+  --theme-text: #254e70;
+}
+
+.app-shell .btn,
+.app-shell .btn:focus {
+  color: #fff;
+  background-color: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+.app-shell .btn:hover,
+.app-shell .btn:active,
+.app-shell .btn:focus {
+  color: #fff;
+  background-color: var(--theme-accent-hover);
+  border-color: var(--theme-accent-hover);
+}
+
+.app-shell .user-tabset > .nav-tabs > li {
+  border-bottom: 4px solid transparent;
+}
+
+.app-shell .user-tabset > .nav-tabs > li.open,
+.app-shell .user-tabset > .nav-tabs > li:hover,
+.app-shell .user-tabset > .nav-tabs > li.active {
+  border-bottom-color: var(--theme-accent);
+}
+
+.app-shell .user-tabset > .nav-tabs > li > a,
+.app-shell .user-tabset > .nav-tabs > li > a > i {
+  color: var(--theme-text);
+}
+
+.app-shell .user-tabset > .nav-tabs > li.open > a,
+.app-shell .user-tabset > .nav-tabs > li:hover > a,
+.app-shell .user-tabset > .nav-tabs > li.active > a {
+  color: var(--theme-text);
+  background-color: var(--theme-soft) !important;
+}
+
+.app-shell .user-tabset > .tab-content {
+  background-color: transparent;
+  border-top-color: var(--theme-border);
+}
+
 .tab-panel {
   border: 1px soli #ddd;
   padding: 10px;

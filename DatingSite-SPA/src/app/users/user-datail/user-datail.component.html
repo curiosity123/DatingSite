@@ -27,7 +27,7 @@
           </div>
 
           <div>
-            <strong>Signed</strong>
+            <strong>Member since</strong>
             <p>{{ user.created | date}}</p>
           </div>
         </div>
@@ -52,7 +52,7 @@
                   <p>{{ user.growth }}</p>
                 </td>
                 <td class="user-table-td">
-                  <h5>Martial status:</h5>
+                  <h5>Marital status:</h5>
                   <p>{{ user.martialStatus }}</p>
                 </td>
               </tr>
@@ -71,7 +71,7 @@
 
               <tr>
                 <td>
-                  <h5>Hair colour:</h5>
+                  <h5>Hair color:</h5>
                   <p>{{ user.hairColor }}</p>
                 </td>
 
@@ -139,7 +139,7 @@
               <h5>I feel best in:</h5>
               <p>{{ user.itFeelsBestIn }}</p>
 
-              <h5>FriendsWouldDescribeMe:</h5>
+              <h5>My friends would describe me as:</h5>
               <p>{{ user.friendsWouldDescribeMe }}</p>
             </div>
           </tab>
@@ -155,7 +155,8 @@
                     aria-label="Previous photo"
                     (click)="showPreviousPhoto()"
                   >
-                    ‹
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                    <span class="sr-only">Previous photo</span>
                   </button>
                   <img
                     class="photo-gallery-image"
@@ -169,7 +170,8 @@
                     aria-label="Next photo"
                     (click)="showNextPhoto()"
                   >
-                    ›
+                    <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                    <span class="sr-only">Next photo</span>
                   </button>
                 </div>
                 <div class="photo-gallery-thumbnails" *ngIf="user.photos.length > 1">
@@ -185,7 +187,7 @@
                   </button>
                 </div>
               </ng-container>
-              <ng-template #noPhotos><p>No photos yet.</p></ng-template>
+              <ng-template #noPhotos><p>No photos have been added yet.</p></ng-template>
             </div>
           </tab>
           <tab heading="Messages">

@@ -1,2 +1,4 @@
-<app-nav></app-nav>
-<router-outlet></router-outlet>
+<div class="app-shell" [ngClass]="{'female-theme': authServices.userGender === 'kobieta' || authServices.userGender === 'female', 'male-theme': authServices.userGender === 'mężczyzna' || authServices.userGender === 'male'}">
+  <app-nav></app-nav>
+  <router-outlet></router-outlet>
+</div>

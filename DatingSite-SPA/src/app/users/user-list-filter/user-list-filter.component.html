@@ -1,54 +1,52 @@
-<div class="container mb-3">
-  <div class="row">
-    <div class="ml-2">
-      <p>Age range</p>
-      <input class="mr-2 input-number" type="number" [(ngModel)]="userParams.minAge" />
-
-      <input class="input-number" type="number" [(ngModel)]="userParams.maxAge" />
+<section class="filter-panel" aria-label="User filters">
+  <form [formGroup]="myForms" class="filter-toolbar">
+    <div class="filter-field age-field">
+      <label for="filter-min-age">Age</label>
+      <div class="age-range">
+        <input id="filter-min-age" type="number" class="form-control" placeholder="Min" aria-label="Minimum age" [ngModelOptions]="{standalone: true}" [(ngModel)]="userParams.minAge" />
+        <span aria-hidden="true">–</span>
+        <input type="number" class="form-control" placeholder="Max" aria-label="Maximum age" [ngModelOptions]="{standalone: true}" [(ngModel)]="userParams.maxAge" />
+      </div>
     </div>
 
-    <div class="ml-2">
-      <p>City</p>
-      <input type="text" [(ngModel)]="userParams.city" />
+    <div class="filter-field">
+      <label for="filter-city">City</label>
+      <input id="filter-city" type="text" class="form-control" placeholder="Any city" [ngModelOptions]="{standalone: true}" [(ngModel)]="userParams.city" />
     </div>
 
-    <div class="ml-2">
-      <p>Martial status</p>
-      <input type="text" [(ngModel)]="userParams.martialStatus" />
+    <div class="filter-field">
+      <label for="filter-marital-status">Marital status</label>
+      <input id="filter-marital-status" type="text" class="form-control" placeholder="Any status" [ngModelOptions]="{standalone: true}" [(ngModel)]="userParams.martialStatus" />
     </div>
 
-    <div class="ml-2">
-      <p>Children</p>
-      <input type="text" [(ngModel)]="userParams.children" />
+    <div class="filter-field">
+      <label for="filter-children">Children</label>
+      <input id="filter-children" type="text" class="form-control" placeholder="Any" [ngModelOptions]="{standalone: true}" [(ngModel)]="userParams.children" />
     </div>
 
-    <div class="ml-2">
-      <form [formGroup]="myForms" class="form-inline mt-4">
-        <div class="form-group">
-          <div class="btn-group" btnRadioGroup formControlName="gender">
-            <label btnRadio="kobieta" class="btn btn-danger" tabindex="0" role="button" (click)="CommitFilter()">Woman</label>
-            <label btnRadio="mężczyzna" (click)="CommitFilter()" class="btn btn-danger" tabindex="0"
-              role="button">Man</label>
-          </div>
-        </div>
-
-        <div class="form-group ml-2">
-          <div class="btn-group" btnRadioGroup formControlName="filter">
-            <label btnRadio="Created" class="btn btn-info" tabindex="0" role="button" (click)="CommitFilter()">Sort
-              by created date</label>
-            <label btnRadio="Last active" (click)="CommitFilter()" class="btn btn-info" tabindex="0"
-              role="button">Sort by last activity</label>
-          </div>
-        </div>
-      </form>
+    <div class="filter-group">
+      <span class="filter-label">Gender</span>
+      <div class="btn-group filter-choice-group" btnRadioGroup formControlName="gender">
+        <label btnRadio="kobieta" class="btn btn-sm filter-choice" tabindex="0" role="button" (click)="CommitFilter()">Women</label>
+        <label btnRadio="mężczyzna" class="btn btn-sm filter-choice" tabindex="0" role="button" (click)="CommitFilter()">Men</label>
+      </div>
     </div>
 
-    <div class="mt-4 ml-2">
-      <button class="btn btn-info" (click)="CommitFilter()">Search</button>
-    </div>
-    <div class="mt-4 ml-2">
-      <button class="btn btn-danger" (click)="ClearFilter()">Clear filter</button>
+    <div class="filter-group">
+      <span class="filter-label">Sort by</span>
+      <div class="btn-group filter-choice-group" btnRadioGroup formControlName="filter">
+        <label btnRadio="Created" class="btn btn-sm filter-choice" tabindex="0" role="button" (click)="CommitFilter()">Join date</label>
+        <label btnRadio="Last active" class="btn btn-sm filter-choice" tabindex="0" role="button" (click)="CommitFilter()">Activity</label>
+      </div>
     </div>
 
-  </div>
-</div>
+    <div class="filter-actions">
+      <button class="btn btn-primary btn-sm" type="button" (click)="CommitFilter()" aria-label="Apply filters" title="Apply filters">
+        <i class="fa fa-search" aria-hidden="true"></i>
+      </button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" (click)="ClearFilter()" aria-label="Clear filters" title="Clear filters">
+        <i class="fa fa-undo" aria-hidden="true"></i>
+      </button>
+    </div>
+  </form>
+</section>

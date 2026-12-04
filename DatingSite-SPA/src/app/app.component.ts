@@ -11,7 +11,7 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 export class AppComponent implements OnInit {
   helper = new JwtHelperService();
 
-  constructor(private authServices: AuthService) {}
+  constructor(public authServices: AuthService) {}
 
   ngOnInit(): void {
     const token = localStorage.getItem('token');
@@ -23,9 +23,11 @@ export class AppComponent implements OnInit {
     if (storedUser) {
       try {
         const user = JSON.parse(storedUser);
+        this.authServices.userGender = user?.gender || null;
         this.authServices.changeUserMainPhoto(user?.photoUrl);
       } catch {
         localStorage.removeItem('user');
+        this.authServices.userGender = null;
         this.authServices.changeUserMainPhoto(null);
       }
     }

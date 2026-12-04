@@ -49,6 +49,7 @@ logout() {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
   this.authService.decodedToken = null;
+  this.authService.userGender = null;
   this.authService.changeUserMainPhoto(null);
   this.alertify.message('you are logged out');
   this.router.navigate(['/home']);

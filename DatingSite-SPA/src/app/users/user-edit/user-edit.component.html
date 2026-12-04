@@ -5,7 +5,7 @@
   </div>
     <div class="col-sm-8">
       <div *ngIf="editForm.dirty" class="alert alert-info">
-        Info: <strong>Save your changes before leave this page or you lost them</strong>
+        <strong>You have unsaved changes. Save them before leaving this page.</strong>
       </div>
     </div>
   </div>
@@ -38,7 +38,7 @@
           </div>
 
           <div>
-            <strong>Signed</strong>
+            <strong>Member since</strong>
             <p>{{ user.created | date }}</p>
           </div>
         </div>
@@ -60,11 +60,11 @@
               <table class="user-table">
                 <tr>
                   <td class="user-table-td">
-                    <h5>Growth:</h5>
+                    <h5>Height:</h5>
                     <textarea class="form-control" name="growth" rows="1" [(ngModel)]="user.growth"></textarea>
                   </td>
                   <td class="user-table-td">
-                    <h5>Martial status:</h5>
+                    <h5>Marital status:</h5>
                     <textarea class="form-control" name="martialStatus" rows="1"
                       [(ngModel)]="user.martialStatus"></textarea>
                   </td>
@@ -84,7 +84,7 @@
 
                 <tr>
                   <td>
-                    <h5>Hair colour:</h5>
+                    <h5>Hair color:</h5>
                     <textarea class="form-control" name="hairColor" rows="1" [(ngModel)]="user.hairColor"></textarea>
                   </td>
 
@@ -166,7 +166,7 @@
                 <textarea class="form-control" name="itFeelsBestIn" rows="3"
                   [(ngModel)]="user.itFeelsBestIn"></textarea>
 
-                <h5>FriendsWouldDescribeMe:</h5>
+                <h5>My friends would describe me as:</h5>
                 <textarea class="form-control" name="friendsWouldDescribeMe" rows="3"
                   [(ngModel)]="user.friendsWouldDescribeMe"></textarea>
               </div>
@@ -179,7 +179,7 @@
             </tab>
             <tab heading="Messages">
               <div class="tab-content">
-                <p>messages</p>
+                <p>Your conversations are available in the Messages section.</p>
               </div>
             </tab>
           </tabset>

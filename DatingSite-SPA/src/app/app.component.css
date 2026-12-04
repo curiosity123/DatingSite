@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  transition: background-color 300ms ease;
+}
+
+.female-theme {
+  background-color: #fff0f5;
+}
+
+.male-theme {
+  background-color: #eef7ff;
+}
