@@ -16,6 +16,8 @@ export class AuthService {
   userGender: string | null = null;
   userPhotoUrl = new BehaviorSubject<string | null>(null);
   userPhoto = this.userPhotoUrl.asObservable();
+  private loggedInState = new BehaviorSubject<boolean>(this.loggedIn());
+  isLoggedIn = this.loggedInState.asObservable();
 
   constructor(private http: HttpClient) {}
 
@@ -33,9 +35,19 @@ export class AuthService {
           this.decodedToken = this.helper.decodeToken(user.token);
           this.userGender = user.user?.gender || null;
           this.changeUserMainPhoto(user.user?.photoUrl);
+          this.loggedInState.next(true);
         }
       })
     );
+  }
+
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    this.decodedToken = null;
+    this.userGender = null;
+    this.changeUserMainPhoto(null);
+    this.loggedInState.next(false);
   }
 
   register(model: any) {

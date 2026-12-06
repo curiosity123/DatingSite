@@ -36,21 +36,13 @@ export class NavComponent implements OnInit {
   }
 
 
-loggedIn() {
-  return this.authService.loggedIn();
-}
-
 onPhotoError() {
   this.authService.changeUserMainPhoto(null);
 }
 
 
 logout() {
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-  this.authService.decodedToken = null;
-  this.authService.userGender = null;
-  this.authService.changeUserMainPhoto(null);
+  this.authService.logout();
   this.alertify.message('you are logged out');
   this.router.navigate(['/home']);
 }
