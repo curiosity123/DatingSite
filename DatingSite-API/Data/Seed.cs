@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.EntityFrameworkCore;
 using DatingSite_API.Models;
 using Newtonsoft.Json;
 
@@ -10,34 +12,41 @@ namespace DatingSite_API.Data
     public class Seed
     {
         private readonly DataContext _context;
+        private readonly IWebHostEnvironment _environment;
 
-        public Seed(DataContext context)
+        public Seed(DataContext context, IWebHostEnvironment environment)
         {
             _context = context;
+            _environment = environment;
         }
 
 
-        public void SeedUsers()
+        public void InitializeDatabase()
         {
-            if (!_context.Users.Any())
+            _context.Database.Migrate();
+
+            if (_context.Users.Any())
+                return;
+
+            var seedFilePath = Path.Combine(_environment.ContentRootPath, "Data", "UserSeedData.json");
+            var userData = File.ReadAllText(seedFilePath);
+            var users = JsonConvert.DeserializeObject<List<User>>(userData);
+            if (users == null || users.Count == 0)
             {
-
-                var userData = File.ReadAllText("Data/UserSeedData.json");
-                var users = JsonConvert.DeserializeObject<List<User>>(userData);
-
-
-                foreach (var user in users)
-                {
-                    byte[] passwordHash, passwordSalt;
-                    CreatePasswordHashSalt("password", out passwordHash, out passwordSalt);
-                    user.PasswordHash = passwordHash;
-                    user.PasswordSalt = passwordSalt;
-                    user.UserName = user.UserName.ToLower();
-                    _context.Users.Add(user);
-
-                }
-                _context.SaveChanges();
+                throw new InvalidDataException($"No sample users were found in '{seedFilePath}'.");
             }
+
+            foreach (var user in users)
+            {
+                byte[] passwordHash, passwordSalt;
+                CreatePasswordHashSalt("password", out passwordHash, out passwordSalt);
+                user.PasswordHash = passwordHash;
+                user.PasswordSalt = passwordSalt;
+                user.UserName = user.UserName.ToLower();
+                _context.Users.Add(user);
+            }
+
+            _context.SaveChanges();
         }
 
 

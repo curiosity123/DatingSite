@@ -41,7 +41,17 @@ namespace DatingSite_API
             services.AddControllers()
                 .AddNewtonsoftJson(opt => opt.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore);
 
-            services.AddCors();
+            var allowedOrigins = Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
+            services.AddCors(options => options.AddPolicy("ClientApp", policy =>
+            {
+                if (allowedOrigins.Length > 0)
+                    policy.WithOrigins(allowedOrigins);
+
+                policy.AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials()
+                    .WithExposedHeaders("Token-Expired", "Pagination");
+            }));
             services.AddAuthorization();
             services.Configure<CloudinarySettings>(Configuration.GetSection("CloudinarySettings"));
             services.AddTransient<Seed>();
@@ -61,6 +71,16 @@ namespace DatingSite_API
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(token)),
                     ValidateIssuer = false,
                     ValidateAudience = false
+                };
+                options.Events = new JwtBearerEvents
+                {
+                    OnAuthenticationFailed = context =>
+                    {
+                        if (context.Exception is SecurityTokenExpiredException)
+                            context.Response.Headers["Token-Expired"] = "true";
+
+                        return Task.CompletedTask;
+                    }
                 };
             });
 
@@ -91,11 +111,11 @@ namespace DatingSite_API
                 });
             }
 
-            seeder.SeedUsers();
+            seeder.InitializeDatabase();
             app.UseDefaultFiles();
             app.UseStaticFiles();
             app.UseRouting();
-            app.UseCors(x => x.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+            app.UseCors("ClientApp");
             app.UseAuthentication();
             app.UseAuthorization();
             app.UseEndpoints(endpoints =>

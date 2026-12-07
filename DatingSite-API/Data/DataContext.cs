@@ -19,6 +19,7 @@ namespace DatingSite_API.Data
         public DbSet<Like> Likes { get; set; }
 
         public DbSet<Message> Messages { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -47,6 +48,23 @@ namespace DatingSite_API.Data
             .HasOne(u => u.Recipient)
             .WithMany(m => m.MessagesReceived)
             .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<RefreshToken>()
+                .HasIndex(token => token.TokenHash)
+                .IsUnique();
+
+            builder.Entity<RefreshToken>()
+                .Property(token => token.TokenHash)
+                .IsRequired();
+
+            builder.Entity<RefreshToken>()
+                .HasIndex(token => token.FamilyId);
+
+            builder.Entity<RefreshToken>()
+                .HasOne(token => token.User)
+                .WithMany()
+                .HasForeignKey(token => token.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
         }
     }

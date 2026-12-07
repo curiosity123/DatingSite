@@ -42,9 +42,11 @@ onPhotoError() {
 
 
 logout() {
-  this.authService.logout();
-  this.alertify.message('you are logged out');
-  this.router.navigate(['/home']);
+    this.authService.logout().subscribe({
+      next: () => this.alertify.message('you are logged out'),
+      error: error => this.alertify.error(error)
+    });
+    this.router.navigate(['/home']);
 }
 
 
