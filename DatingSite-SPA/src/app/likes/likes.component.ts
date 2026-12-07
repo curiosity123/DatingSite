@@ -15,7 +15,7 @@ import { Pagination, PaginationResult } from '../models/Pagination';
 export class LikesComponent implements OnInit {
 
   users: User[];
-  likeParams: string;
+  likeParams = 'UserLikes';
   pagin: Pagination;
 
 
@@ -29,7 +29,6 @@ export class LikesComponent implements OnInit {
     this.route.data.subscribe(data => {
       this.users = data.users.result;
       this.pagin = data.users.pagination;
-      this.likeParams = data.users.likeParams;
     });
   }
 
@@ -39,7 +38,12 @@ export class LikesComponent implements OnInit {
     this.loadUsers();
   }
 
-  loadUsers() {
+  loadUsers(likeParams?: string) {
+    if (likeParams && likeParams !== this.likeParams) {
+      this.likeParams = likeParams;
+      this.pagin.CurrentPage = 1;
+    }
+
     this.userService
       .getUsers(this.pagin.CurrentPage, this.pagin.PageSize,null, this.likeParams)
       .subscribe(

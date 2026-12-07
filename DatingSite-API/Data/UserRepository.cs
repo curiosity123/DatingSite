@@ -85,11 +85,11 @@ namespace DatingSite_API.Data
 
             if (userLike)
             {
-                return user.UserLikes.Where(x => x.UserIsLikedId == id).Select(x => x.UserLikesId);
+                return user.UserIsLiked.Where(x => x.UserIsLikedId == id).Select(x => x.UserLikesId);
             }
             else
             {
-                return user.UserIsLiked.Where(x => x.UserLikesId == id).Select(x => x.UserIsLikedId);
+                return user.UserLikes.Where(x => x.UserLikesId == id).Select(x => x.UserIsLikedId);
             }
         }
 
@@ -110,7 +110,7 @@ namespace DatingSite_API.Data
 
             if (userParams.UserIsLiked)
             {
-                var userIsLiked = await GetUserLikes(userParams.UserId, userParams.UserLikes);
+                var userIsLiked = await GetUserLikes(userParams.UserId, false);
                 users = users.Where(u => userIsLiked.Contains(u.Id));
             }
 
